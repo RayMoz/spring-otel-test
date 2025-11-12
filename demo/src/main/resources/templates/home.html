@@ -1,0 +1,19 @@
+<html>
+<head>
+    <title>Home Page</title>
+</head>
+<body>
+    <script lang="javascript">
+        function changeTextButton() {
+         var changeBtn =    document.getElementById("changeButton");
+         if(changeBtn.value == "Click Me"){
+             changeBtn.value = "Clicked";
+         } else {
+             changeBtn.value = "Click Me";
+         }
+        }
+    </script>
+    <h1>Welcome to the Home Page</h1>
+    <input type="button" id="changeButton" value="Click Me" onclick="changeTextButton()"/>
+</body>
+</html>
