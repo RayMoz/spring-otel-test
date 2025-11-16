@@ -44,7 +44,6 @@ public class DemoController {
             .setSpanKind(io.opentelemetry.api.trace.SpanKind.INTERNAL)
             .setAttribute("service.name", "Die Logik")
             .setAttribute("url.path", "Mein-Endpoint")
-            //.setAttribute("http.request.header.x-test-state", headerValue)   
             .setAttribute("custom.attribute", "custom-value")
             .setAttribute("test.state", "Mein Test")
             .startSpan();
@@ -89,12 +88,13 @@ public class DemoController {
 
         return "home.html";
     }
+    //@WithSpan
     public void myInternalMethod() throws InterruptedException {
         Span span = tracer.spanBuilder("internal-logic")
             .setSpanKind(io.opentelemetry.api.trace.SpanKind.INTERNAL)
             .setAttribute("intern.value", "myInteral Value")
             .setAttribute("url.path","mein-endpoint")
-            .startSpan();
+            .startSpan(); 
       Thread.sleep(200);
       System.out.println("Meine Methode");
       span.end();
