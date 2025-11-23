@@ -90,6 +90,12 @@ public class DemoController {
 
         return "home.html";
     }
+    @RequestMapping(value="/losgehts", method=RequestMethod.GET)
+    @ResponseBody
+    public String losgehts(@RequestParam String was) {
+        return String.format("Hello, %s — So lange sollte es laufen", was);
+    }
+    
 
     public void myInternalMethod() throws InterruptedException {
         Span span = tracer.spanBuilder("internal-logic")
