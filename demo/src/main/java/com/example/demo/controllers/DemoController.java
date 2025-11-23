@@ -9,6 +9,7 @@ import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestMethod;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.ResponseBody;
 
 import io.opentelemetry.api.trace.Span;
@@ -89,6 +90,7 @@ public class DemoController {
 
         return "home.html";
     }
+
     public void myInternalMethod() throws InterruptedException {
         Span span = tracer.spanBuilder("internal-logic")
             .setSpanKind(io.opentelemetry.api.trace.SpanKind.INTERNAL)
